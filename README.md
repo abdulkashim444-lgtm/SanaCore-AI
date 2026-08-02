@@ -2,13 +2,14 @@
 
 ## 🧠 Next-Generation AI Assistant & Intelligent Productivity Platform
 
-<img width="1917" height="882" alt="Image" src="https://github.com/user-attachments/assets/64eaa8db-9835-490e-ac4e-96d4bcd3ad89" />
-
 SanaCore AI is a modern, enterprise-grade AI assistant designed to deliver intelligent conversations, content generation, coding assistance, document analysis, research automation, and productivity tools within a beautiful ChatGPT-inspired interface. Powered by advanced Large Language Models (LLMs), React, TypeScript, and modern web technologies, SanaCore AI combines speed, intelligence, and an exceptional user experience into one powerful platform.
 
 Built for developers, students, professionals, businesses, and creators, SanaCore AI provides seamless AI interactions, real-time responses, multilingual support, and smart workflow automation to simplify everyday tasks and enhance productivity.
 
 ---
+
+<img width="1917" height="882" alt="Image" src="https://github.com/user-attachments/assets/64eaa8db-9835-490e-ac4e-96d4bcd3ad89" />
+
 
 ## ✨ Features
 
