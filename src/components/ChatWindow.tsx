@@ -60,7 +60,9 @@ export function ChatWindow({ thread }: { thread: Thread }) {
   const setMessages = useChatStore((s) => s.setMessages);
   const setModel = useChatStore((s) => s.setModel);
 
-  const model = thread.model ?? "gemini-2.5-flash";
+  const model = AVAILABLE_MODELS.some((m) => m.id === thread.model)
+    ? (thread.model as string)
+    : "gemini-3.5-flash";
 
   const transport = useMemo(
     () =>

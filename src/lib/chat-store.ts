@@ -39,7 +39,7 @@ function makeThread(): Thread {
     createdAt: now,
     updatedAt: now,
     messages: [],
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash",
   };
 }
 
@@ -104,7 +104,7 @@ export const useChatStore = create<ChatState>()(
 );
 
 export const AVAILABLE_MODELS: { id: string; label: string; tag: string }[] = [
-  { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash", tag: "Default · Fast" },
-  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro", tag: "Reasoning" },
-  { id: "gemini-2.5-flash-lite", label: "Gemini 2.5 Flash Lite", tag: "Cheap" },
+  { id: "gemini-3.5-flash", label: "Gemini 3.5 Flash", tag: "Default · Fast" },
+  { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash Lite", tag: "Fastest" },
+  { id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash Lite", tag: "Cheap" },
 ];

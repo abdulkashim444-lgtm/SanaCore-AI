@@ -9,9 +9,9 @@ type ChatRequestBody = {
 };
 
 const ALLOWED_MODELS = new Set([
-  "gemini-2.5-flash",
-  "gemini-2.5-pro",
-  "gemini-2.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
 ]);
 
 const DEFAULT_SYSTEM = `You are SanaCore AI, a world-class, helpful assistant. You are accurate, concise, and friendly.
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/api/chat")({
         const modelId =
           typeof body.model === "string" && ALLOWED_MODELS.has(body.model)
             ? body.model
-            : "gemini-2.5-flash";
+            : "gemini-3.5-flash";
 
         const systemPrompt =
           typeof body.systemPrompt === "string" && body.systemPrompt.trim().length > 0
@@ -57,6 +57,14 @@ export const Route = createFileRoute("/api/chat")({
 
           return result.toUIMessageStreamResponse({
             originalMessages: messages,
+            onError: (error) => {
+              // Log the real provider error server-side; show the client an
+              // honest message (never the API key).
+              console.error("Gemini chat error:", error);
+              const detail =
+                error instanceof Error ? error.message : "Unknown error";
+              return `Gemini request failed: ${detail}`;
+            },
           });
         } catch (err) {
           const message = err instanceof Error ? err.message : "Unknown error";
