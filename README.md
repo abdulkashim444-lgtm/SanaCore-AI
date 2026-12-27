@@ -1,7 +1,11 @@
 # SanaCore AI
 
 A basic question-answering chat assistant — built to answer everyday human
-questions in a clean chat UI. Learning prototype, not an enterprise
+questions in a clean chat UI.
+
+**Live:** https://sanacore-ai.vercel.app
+
+Learning prototype, not an enterprise
 platform: there is no database, auth/RBAC, or SaaS layer in this repo.
 
 ## What is in this repo
