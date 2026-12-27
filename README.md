@@ -13,19 +13,21 @@ platform: there is no database, auth/RBAC, or SaaS layer in this repo.
 - **Frontend** — React + TypeScript + TanStack Start chat UI in `src/`
   (routes, sidebar, chat window, markdown rendering, model picker).
 - **Backend** — TanStack Start server route `src/routes/api/chat.ts`, which
-  streams responses from an AI gateway (`src/lib/ai-gateway.server.ts`).
-  Allowed models are an allowlist in that file (Gemini/GPT variants via the
-  gateway).
-- A gateway API key is required for answers: set `AI_GATEWAY_API_KEY` in
-  `.env` (locally) or in your deployment's environment variables. Without
-  it, `/api/chat` returns an honest `500 Missing AI_GATEWAY_API_KEY` error —
-  no fake AI answers are generated.
+  streams responses from the Google Gemini API directly
+  (`src/lib/gemini.server.ts`, Gemini's OpenAI-compatible endpoint).
+  Allowed models are an allowlist in that file: `gemini-2.5-flash`
+  (default), `gemini-2.5-pro`, `gemini-2.5-flash-lite`.
+- A Google Gemini API key is required for answers: set `GEMINI_API_KEY` in
+  `.env` (locally) or in your deployment's environment variables (on
+  Vercel: project Settings → Environment Variables, then redeploy).
+  Without it, `/api/chat` returns an honest `500 Missing GEMINI_API_KEY`
+  error — no fake AI answers are generated.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env   # then set AI_GATEWAY_API_KEY in .env for real answers
+cp .env.example .env   # then set GEMINI_API_KEY in .env for real answers
 npm run dev
 ```
 
@@ -34,7 +36,7 @@ build (Nitro, Vercel preset).
 
 ## Limitations
 
-- Chat requires a gateway API key; there is no offline/demo model.
+- Chat requires a Google Gemini API key; there is no offline/demo model.
 - Conversations are kept in browser-side state (`src/lib/chat-store.ts`),
   not in a database. No accounts, document/PDF analysis, or WebSocket
   layer.

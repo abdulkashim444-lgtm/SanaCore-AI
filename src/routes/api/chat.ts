@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
-import { createAiGatewayProvider } from "@/lib/ai-gateway.server";
+import { createGeminiProvider } from "@/lib/gemini.server";
 
 type ChatRequestBody = {
   messages?: unknown;
@@ -9,13 +9,9 @@ type ChatRequestBody = {
 };
 
 const ALLOWED_MODELS = new Set([
-  "google/gemini-3-flash-preview",
-  "google/gemini-2.5-pro",
-  "google/gemini-2.5-flash",
-  "google/gemini-2.5-flash-lite",
-  "openai/gpt-5",
-  "openai/gpt-5-mini",
-  "openai/gpt-5-nano",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-2.5-flash-lite",
 ]);
 
 const DEFAULT_SYSTEM = `You are SanaCore AI, a world-class, helpful assistant. You are accurate, concise, and friendly.
@@ -34,27 +30,27 @@ export const Route = createFileRoute("/api/chat")({
           return new Response("Messages are required", { status: 400 });
         }
 
-        const key = process.env.AI_GATEWAY_API_KEY;
+        const key = process.env.GEMINI_API_KEY;
         if (!key) {
-          return new Response("Missing AI_GATEWAY_API_KEY", { status: 500 });
+          return new Response("Missing GEMINI_API_KEY", { status: 500 });
         }
 
         const modelId =
           typeof body.model === "string" && ALLOWED_MODELS.has(body.model)
             ? body.model
-            : "google/gemini-3-flash-preview";
+            : "gemini-2.5-flash";
 
         const systemPrompt =
           typeof body.systemPrompt === "string" && body.systemPrompt.trim().length > 0
             ? body.systemPrompt
             : DEFAULT_SYSTEM;
 
-        const gateway = createAiGatewayProvider(key);
+        const gemini = createGeminiProvider(key);
         const messages = body.messages as UIMessage[];
 
         try {
           const result = streamText({
-            model: gateway(modelId),
+            model: gemini(modelId),
             system: systemPrompt,
             messages: await convertToModelMessages(messages),
           });

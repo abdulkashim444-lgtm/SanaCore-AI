@@ -39,7 +39,7 @@ function makeThread(): Thread {
     createdAt: now,
     updatedAt: now,
     messages: [],
-    model: "google/gemini-3-flash-preview",
+    model: "gemini-2.5-flash",
   };
 }
 
@@ -104,11 +104,7 @@ export const useChatStore = create<ChatState>()(
 );
 
 export const AVAILABLE_MODELS: { id: string; label: string; tag: string }[] = [
-  { id: "google/gemini-3-flash-preview", label: "Gemini 3 Flash", tag: "Default · Fast" },
-  { id: "google/gemini-2.5-pro", label: "Gemini 2.5 Pro", tag: "Reasoning" },
-  { id: "google/gemini-2.5-flash", label: "Gemini 2.5 Flash", tag: "Balanced" },
-  { id: "google/gemini-2.5-flash-lite", label: "Gemini 2.5 Flash Lite", tag: "Cheap" },
-  { id: "openai/gpt-5", label: "GPT-5", tag: "Powerful" },
-  { id: "openai/gpt-5-mini", label: "GPT-5 Mini", tag: "Balanced" },
-  { id: "openai/gpt-5-nano", label: "GPT-5 Nano", tag: "Fast" },
+  { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash", tag: "Default · Fast" },
+  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro", tag: "Reasoning" },
+  { id: "gemini-2.5-flash-lite", label: "Gemini 2.5 Flash Lite", tag: "Cheap" },
 ];
