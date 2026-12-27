@@ -1,47 +1,40 @@
 # SanaCore AI (learning prototype)
 
-> **Status: minimal recreated frontend — learning prototype.** The original
-> app source was never committed to this repo (only a zip archive and config
-> files were pushed), so a fresh clone could not run. The frontend in `src/`
-> is a small honest recreation: a chat UI that talks to Google Gemini using
-> **your own API key**, kept only in the browser tab's memory. This is not an
-> enterprise platform; there is no backend, database, auth, or SaaS layer.
+> **Status: restored original source, runnable.** The original frontend and
+> backend were recovered from the committed zip archive (`sanacore-ai (1).zip`,
+> since removed) and committed as source, so a fresh clone can install and
+> run. This is a learning prototype, not an enterprise platform: there is no
+> database, auth/RBAC, or SaaS layer in this repo.
 
 ## What is actually in this repo
 
-- `src/` — React + TypeScript chat UI (`src/main.tsx`, `src/App.tsx`,
-  `src/index.css`), labelled "LEARNING PROTOTYPE" in the UI.
-- With a Gemini API key pasted in the UI, questions go directly from the
-  browser to Google's Gemini API (`gemini-2.0-flash`) and real answers come
-  back. The key is never stored, logged, or sent anywhere except Google.
-- Without a key, the UI honestly says it is in demo mode and generates no
-  fake AI answer.
-- `sanacore-ai (1).zip` — legacy archive from the original incomplete push,
-  left in place pending the owner's decision (restore original source from
-  it, or delete now that `src/` is committed). It is not needed to run.
-- `tsconfig.tsbuildinfo` — stale build artifact from the original push;
-  safe to delete (now covered by `.gitignore`).
+- **Frontend** — React + TypeScript + TanStack Start chat UI in `src/` — built to answer basic human questions
+  (routes, sidebar, chat window, markdown rendering, model picker).
+- **Backend** — TanStack Start server route `src/routes/api/chat.ts`, which
+  streams responses from the Lovable AI Gateway
+  (`src/lib/ai-gateway.server.ts`) using the `LOVABLE_API_KEY` environment
+  variable. Allowed models are an allowlist in that file (Gemini/GPT variants
+  via the gateway).
+- Without `LOVABLE_API_KEY`, `/api/chat` returns an honest
+  `500 Missing LOVABLE_API_KEY` error — no fake AI answers are generated.
+- The original 1.3 MB logo PNG could not be pushed through the text-only
+  push route, so imports point to a small `src/assets/sanacore-logo.svg`
+  placeholder mark instead.
 
-## What it does not include
-
-An earlier version of this README described an "enterprise-grade" platform.
-None of the following are in this repository: FastAPI/Node backend,
-PostgreSQL, Redis, JWT/RBAC auth, WebSockets, document/PDF analysis,
-multi-turn memory, or any deployment configuration.
-
-## Run locally
+## Run locally (verified)
 
 ```bash
 npm install
+cp .env.example .env   # then set LOVABLE_API_KEY in .env for real answers
 npm run dev
 ```
 
-Then open the printed localhost URL and optionally paste your own Gemini
-API key. Never commit a real key; `.env` files are gitignored.
+Open the printed localhost URL. `npm run build` produces a production build.
 
 ## Limitations
 
-- Single-page chat only; conversation history is not persisted and only
-  user turns are sent as context.
-- Bring-your-own-key from the browser is a learning setup, not a production
-  architecture (a real product would call the model from a backend).
+- Chat requires a Lovable AI Gateway key; there is no offline/demo model.
+- Conversations are kept in browser-side state (`src/lib/chat-store.ts`),
+  not in a database. No accounts, document/PDF analysis, or WebSocket layer.
+- An earlier README described an "enterprise-grade" platform with
+  FastAPI/PostgreSQL/Redis/JWT — none of that is in this repository.
