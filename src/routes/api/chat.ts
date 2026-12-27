@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
-import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
+import { createAiGatewayProvider } from "@/lib/ai-gateway.server";
 
 type ChatRequestBody = {
   messages?: unknown;
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/api/chat")({
             ? body.systemPrompt
             : DEFAULT_SYSTEM;
 
-        const gateway = createLovableAiGatewayProvider(key);
+        const gateway = createAiGatewayProvider(key);
         const messages = body.messages as UIMessage[];
 
         try {

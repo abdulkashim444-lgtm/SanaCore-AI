@@ -150,7 +150,7 @@ export function AppSidebar() {
       <div className="border-t border-sidebar-border px-3 py-3">
         <div className="flex items-center gap-2 rounded-lg bg-sidebar-accent/40 px-3 py-2 text-xs text-muted-foreground">
           <Sparkles className="h-3.5 w-3.5 text-[var(--primary)]" />
-          Powered by Lovable AI Gateway
+          SanaCore AI assistant
         </div>
       </div>
     </aside>
