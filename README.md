@@ -15,8 +15,11 @@ platform: there is no database, auth/RBAC, or SaaS layer in this repo.
 - **Backend** — TanStack Start server route `src/routes/api/chat.ts`, which
   streams responses from the Google Gemini API directly
   (`src/lib/gemini.server.ts`, Gemini's OpenAI-compatible endpoint).
-  Allowed models are an allowlist in that file: `gemini-3.5-flash`
-  (default), `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`.
+  Allowed models are an allowlist in that file: `gemini-3.1-flash-lite`
+  (default, fastest), `gemini-3.5-flash-lite`, `gemini-3.5-flash`. If the
+  chosen model is busy/unavailable (e.g. Gemini 503 under load), the server
+  fails over to a lite model instead of retrying the same busy model, so
+  the UI does not hang in "Thinking...".
 - A Google Gemini API key is required for answers: set `GEMINI_API_KEY` in
   `.env` (locally) or in your deployment's environment variables (on
   Vercel: project Settings → Environment Variables, then redeploy).

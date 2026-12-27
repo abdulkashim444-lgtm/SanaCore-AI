@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
-import { createGeminiProvider } from "@/lib/gemini.server";
+import { createGeminiModelWithFallbacks } from "@/lib/gemini.server";
 
 type ChatRequestBody = {
   messages?: unknown;
@@ -8,11 +8,17 @@ type ChatRequestBody = {
   systemPrompt?: unknown;
 };
 
+// Fast lite models first: they answer basic questions in about a second
+// and stay available when the larger flash model returns 503 under load.
+const DEFAULT_MODEL = "gemini-3.1-flash-lite";
 const ALLOWED_MODELS = new Set([
-  "gemini-3.5-flash",
-  "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
 ]);
+// If the chosen model is busy/unavailable, fail over to these in order
+// instead of retrying the same busy model and hanging in "Thinking...".
+const FALLBACK_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 
 const DEFAULT_SYSTEM = `You are SanaCore AI, a world-class, helpful assistant. You are accurate, concise, and friendly.
 
@@ -38,21 +44,28 @@ export const Route = createFileRoute("/api/chat")({
         const modelId =
           typeof body.model === "string" && ALLOWED_MODELS.has(body.model)
             ? body.model
-            : "gemini-3.5-flash";
+            : DEFAULT_MODEL;
 
         const systemPrompt =
           typeof body.systemPrompt === "string" && body.systemPrompt.trim().length > 0
             ? body.systemPrompt
             : DEFAULT_SYSTEM;
 
-        const gemini = createGeminiProvider(key);
+        const modelIds = [
+          modelId,
+          ...FALLBACK_MODELS.filter((id) => id !== modelId),
+        ];
         const messages = body.messages as UIMessage[];
 
         try {
           const result = streamText({
-            model: gemini(modelId),
+            model: createGeminiModelWithFallbacks(key, modelIds),
             system: systemPrompt,
             messages: await convertToModelMessages(messages),
+            // No same-model retries: a busy model fails over to a lite
+            // fallback immediately (see gemini.server.ts) instead of
+            // leaving the UI stuck in "Thinking..." for many seconds.
+            maxRetries: 0,
           });
 
           return result.toUIMessageStreamResponse({

@@ -62,7 +62,7 @@ export function ChatWindow({ thread }: { thread: Thread }) {
 
   const model = AVAILABLE_MODELS.some((m) => m.id === thread.model)
     ? (thread.model as string)
-    : "gemini-3.5-flash";
+    : "gemini-3.1-flash-lite";
 
   const transport = useMemo(
     () =>
