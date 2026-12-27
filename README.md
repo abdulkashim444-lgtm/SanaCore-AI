@@ -16,16 +16,16 @@ platform: there is no database, auth/RBAC, or SaaS layer in this repo.
   streams responses from an AI gateway (`src/lib/ai-gateway.server.ts`).
   Allowed models are an allowlist in that file (Gemini/GPT variants via the
   gateway).
-- A gateway API key is required for answers: set `LOVABLE_API_KEY` in
+- A gateway API key is required for answers: set `AI_GATEWAY_API_KEY` in
   `.env` (locally) or in your deployment's environment variables. Without
-  it, `/api/chat` returns an honest `500 Missing LOVABLE_API_KEY` error —
+  it, `/api/chat` returns an honest `500 Missing AI_GATEWAY_API_KEY` error —
   no fake AI answers are generated.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env   # then set LOVABLE_API_KEY in .env for real answers
+cp .env.example .env   # then set AI_GATEWAY_API_KEY in .env for real answers
 npm run dev
 ```
 
